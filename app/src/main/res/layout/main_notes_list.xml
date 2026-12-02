@@ -15,35 +15,33 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         >
-        <RelativeLayout
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
+
             <TextView
                 android:id="@+id/textView_title"
-                android:layout_width="match_parent"
+                android:layout_width="196dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_toStartOf="@+id/icon_container"
-                android:text="Название"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:padding="15dp"
-                android:layout_alignParentStart="true"
-                android:singleLine="true"
+                android:layout_gravity="center_vertical"
                 android:ellipsize="marquee"
                 android:marqueeRepeatLimit="marquee_forever"
+                android:padding="15dp"
                 android:scrollHorizontally="true"
-                />
+                android:singleLine="true"
+                android:text="Название"
+                android:textColor="@color/black"
+                android:textSize="30sp"
+                android:textStyle="bold" />
 
-            <!-- ДОБАВЛЕН КОНТЕЙНЕР ДЛЯ ИКОНОК (Всегда занимает 30dp x 30dp) -->
+            <!-- Рисуется поверх textView_title -->
             <FrameLayout
                 android:id="@+id/icon_container"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:layout_alignParentEnd="true"
+                android:layout_gravity="end|center_vertical"
                 android:layout_margin="15dp"
-                >
+                android:elevation="2dp">
 
                 <ImageView
                     android:id="@+id/imageView_pin"
@@ -65,8 +63,7 @@
                     android:visibility="gone" />
 
             </FrameLayout>
-        </RelativeLayout>
-
+        </FrameLayout>
         <LinearLayout
             android:id="@+id/textView_notes"
             android:layout_width="match_parent"

@@ -103,19 +103,28 @@ public class MainActivity extends AppCompatActivity implements PopupMenu.OnMenuI
         all_highlight.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // 1. Убеждаемся, что режим выделения еще не включен, либо принудительно переводим в него
-                isSelectionMode = true;
 
-                // 2. Очищаем текущий список выбранных, чтобы избежать дубликатов
-                selectedNotesList.clear();
+                if (isSelectionMode && !notes.isEmpty() && selectedNotesList.size() == notes.size()) {
+                    // 1. Очищаем текущий список выбранных, чтобы избежать дубликатов
+                    selectedNotesList.clear();
 
-                // 3. Добавляем абсолютно все заметки из основного списка (notes) в список выбранных
-                selectedNotesList.addAll(notes);
+                    // 2. Передаем данные адаптеру, чтобы он убрал галочки на всех карточках
+                    notesListAdapterMain.setSelectionMode(true, selectedNotesList, recyclerView);
+                } else {
+                    // 1. Убеждаемся, что режим выделения еще не включен, либо принудительно переводим в него
+                    isSelectionMode = true;
 
-                // 4. Передаем данные адаптеру, чтобы он нарисовал галочки на всех карточках
-                notesListAdapterMain.setSelectionMode(true, selectedNotesList, recyclerView);
+                    // 2. Очищаем текущий список выбранных, чтобы избежать дубликатов
+                    selectedNotesList.clear();
 
-                // 5. Прячем обычный тулбар и кнопку "плюс", показываем панель управления выделением
+                    // 3. Добавляем абсолютно все заметки из основного списка (notes) в список выбранных
+                    selectedNotesList.addAll(notes);
+
+                    // 4. Передаем данные адаптеру, чтобы он нарисовал галочки на всех карточках
+                    notesListAdapterMain.setSelectionMode(true, selectedNotesList, recyclerView);
+                }
+
+                // Прячем обычный тулбар и кнопку "плюс", показываем панель управления выделением
                 default_toolbar.setVisibility(View.GONE);
                 selection_toolbar.setVisibility(View.VISIBLE);
                 fab_add.setVisibility(View.GONE);
